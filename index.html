@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="theme-color" content="#06222e">
 <meta name="robots" content="noindex">
-<!-- ▼ 아래 세 군데의 SCORE_WEBAPP_URL 을 Apps Script 「웹 앱 URL」(…/exec)로 바꿔 넣으세요 -->
-<meta http-equiv="refresh" content="1; url=SCORE_WEBAPP_URL">
+<!-- ▼ 아래 세 군데의 https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec 을 Apps Script 「웹 앱 URL」(…/exec)로 바꿔 넣으세요 -->
+<meta http-equiv="refresh" content="1; url=https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec">
 <style>
 html,body{margin:0;height:100%;background:#06222e;color:#dff1f7;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
 .box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
@@ -36,11 +36,11 @@ h1{font-size:17px;font-weight:700;margin:10px 0 28px;letter-spacing:-.01em;text-
   <div class="spin" aria-hidden="true"></div>
   <p class="msg" role="status">대시보드를 여는 중이에요</p>
   <p class="sub">최신 자료를 불러오느라 몇 초 걸릴 수 있습니다.<br>잠시만 기다려 주세요.<br>아주대학교 구글 계정으로 로그인이 필요할 수 있어요.</p>
-  <p class="late" id="late">화면이 넘어가지 않으면 <a href="SCORE_WEBAPP_URL">여기를 눌러 주세요</a></p>
+  <p class="late" id="late">화면이 넘어가지 않으면 <a href="https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec">여기를 눌러 주세요</a></p>
 </div>
 <script>
 /* 안내 화면을 먼저 그린 뒤 대시보드로 이동 (구글이 응답할 때까지 이 화면이 보임) */
-setTimeout(function(){location.replace("SCORE_WEBAPP_URL")},30);
+setTimeout(function(){location.replace("https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec")},30);
 setTimeout(function(){document.getElementById('late').className='late on'},10000);
 </script>
 </body>
