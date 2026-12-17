@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#06222e">
 <meta name="robots" content="noindex">
 <!-- SCORE 웹 앱 주소(Apps Script 「웹 앱 URL」). 바꿀 때는 아래 세 군데를 함께 고치세요. -->
-<meta http-equiv="refresh" content="1; url=https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec">
+<noscript><meta http-equiv="refresh" content="1; url=https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec"></noscript>
 <style>
 html,body{margin:0;height:100%;background:#06222e;color:#dff1f7;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
 .box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
@@ -25,6 +25,14 @@ h1{font-size:17px;font-weight:700;margin:10px 0 28px;letter-spacing:-.01em;text-
 .late{margin-top:22px;font-size:13px;color:#9fbfcc;visibility:hidden}
 .late a{color:#fff;font-weight:700}
 .late.on{visibility:visible}
+.sb{display:none;margin-top:18px}
+.sam .spin,.sam .msg,.sam .sub,.sam .late{display:none}
+.sam .sb{display:block}
+.sb .q{font-size:15px;font-weight:700;color:#fff;margin:0 0 8px;line-height:1.5}
+.sb .t{font-size:13px;color:#9fbfcc;margin:0 0 18px;line-height:1.6}
+.sb a.btn{display:block;max-width:280px;margin:0 auto 10px;padding:13px 16px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none}
+.sb a.p{background:#fff;color:#06222e}
+.sb a.s{border:1px solid rgba(255,255,255,.35);color:#fff}
 </style>
 </head>
 <body>
@@ -36,12 +44,22 @@ h1{font-size:17px;font-weight:700;margin:10px 0 28px;letter-spacing:-.01em;text-
   <div class="spin" aria-hidden="true"></div>
   <p class="msg" role="status">대시보드를 여는 중이에요</p>
   <p class="sub">최신 자료를 불러오느라 몇 초 걸릴 수 있습니다.<br>잠시만 기다려 주세요.<br>아주대학교 구글 계정으로 로그인이 필요할 수 있어요.</p>
+  <div class="sb">
+    <p class="q">삼성 인터넷에서는 구글 로그인 때문에<br>대시보드가 열리지 않을 수 있어요</p>
+    <p class="t">Chrome으로 열면 바로 보입니다.<br>삼성 인터넷에서 열려면 구글에 아주대 계정(@ajou.ac.kr)<br>하나로만 로그인돼 있어야 해요.</p>
+    <a class="btn p" id="chr" href="https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec">Chrome으로 열기</a>
+    <a class="btn s" href="https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec">삼성 인터넷에서 계속 열기</a>
+  </div>
   <p class="late" id="late">화면이 넘어가지 않으면 <a href="https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec">여기를 눌러 주세요</a></p>
 </div>
 <script>
 /* 안내 화면을 먼저 그린 뒤 대시보드로 이동 (구글이 응답할 때까지 이 화면이 보임) */
-setTimeout(function(){location.replace("https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec")},30);
-setTimeout(function(){document.getElementById('late').className='late on'},10000);
+var U="https://script.google.com/a/macros/ajou.ac.kr/s/AKfycbwGPHeDnR7qHXl7A5xx_9OPOfMgqlWblLTRmbLjcgR2ETwEJ1SOjzla-WEd4OrbnSLsBA/exec";
+/* 삼성 인터넷: 여러 구글 계정이 로그인돼 있으면 구글이 「파일을 열 수 없습니다」를 띄우므로, 자동 이동 대신 Chrome으로 열기를 권함 */
+if(/SamsungBrowser/i.test(navigator.userAgent)){document.body.className='sam';
+  document.getElementById('chr').href='intent://'+U.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(U)+';end';}
+else setTimeout(function(){location.replace(U)},30);
+if(!document.body.className)setTimeout(function(){document.getElementById('late').className='late on'},10000);
 </script>
 </body>
 </html>
